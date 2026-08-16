@@ -1,0 +1,37 @@
+// Local sandbox development config — identical to wrangler.jsonc except it
+// omits the `ai` and `vectorize` bindings, which always require a remote
+// proxy connection (even for local dev) and therefore need a real
+// CLOUDFLARE_API_TOKEN to start. Search/enrichment code degrades gracefully
+// when these bindings are absent (see src/search/hybrid.ts), so lexical
+// search, accounts, ingestion, export, etc. are all fully testable locally
+// without a Cloudflare account. Use wrangler.jsonc (with AI + Vectorize) for
+// the real deployment.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "the-archive",
+  "compatibility_date": "2026-08-11",
+  "pages_build_output_dir": "./dist",
+  "compatibility_flags": ["nodejs_compat"],
+
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "the-archive-production",
+      "database_id": "00000000-0000-0000-0000-000000000000"
+    }
+  ],
+
+  "kv_namespaces": [
+    {
+      "binding": "KV",
+      "id": "0000000000000000000000000000000"
+    }
+  ],
+
+  "r2_buckets": [
+    {
+      "binding": "R2",
+      "bucket_name": "the-archive-attachments"
+    }
+  ]
+}

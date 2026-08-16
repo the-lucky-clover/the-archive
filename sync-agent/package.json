@@ -1,0 +1,13 @@
+{
+  "name": "the-archive-sync-agent",
+  "version": "0.1.0",
+  "description": "Local human-in-the-loop browser connector for THE ARCHIVE. Runs on the user's own machine.",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js"
+  },
+  "dependencies": {
+    "playwright": "^1.47.0"
+  }
+}

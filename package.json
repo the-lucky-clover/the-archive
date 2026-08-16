@@ -1,19 +1,31 @@
 {
-  "name": "webapp",
+  "name": "the-archive",
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "dev:sandbox": "wrangler pages dev dist --d1=DB --kv=KV --r2=R2 --ip 0.0.0.0 --port 3000",
     "build": "vite build",
-    "preview": "wrangler pages dev",
-    "deploy": "npm run build && wrangler pages deploy",
-    "cf-typegen": "wrangler types --env-interface CloudflareBindings"
+    "preview": "wrangler pages dev dist",
+    "deploy": "npm run build && wrangler pages deploy dist --project-name the-archive",
+    "cf-typegen": "wrangler types --env-interface CloudflareBindings",
+    "db:migrate:local": "wrangler d1 migrations apply the-archive-production --local",
+    "db:migrate:prod": "wrangler d1 migrations apply the-archive-production",
+    "db:seed": "wrangler d1 execute the-archive-production --local --file=./seed.sql",
+    "db:console:local": "wrangler d1 execute the-archive-production --local",
+    "db:console:prod": "wrangler d1 execute the-archive-production",
+    "clean-port": "fuser -k 3000/tcp 2>/dev/null || true"
   },
   "dependencies": {
-    "hono": "^4.13.2"
+    "hono": "^4.13.2",
+    "nanoid": "^5.0.7",
+    "zod": "^3.23.8",
+    "jszip": "^3.10.1"
   },
   "devDependencies": {
+    "@cloudflare/workers-types": "^5.20260811.1",
     "@hono/vite-build": "^1.11.1",
     "@hono/vite-dev-server": "^0.26.1",
+    "typescript": "^5.5.4",
     "vite": "^8.1.4",
     "wrangler": "^4.110.0"
   }
